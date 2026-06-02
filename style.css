@@ -1,0 +1,290 @@
+/* =========================
+   DASHBOARD DRIVER GRAB
+   ========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(
+        135deg,
+        #00b14f,
+        #00d26a,
+        #1e3c72
+    );
+    min-height:100vh;
+    padding:25px;
+}
+
+/* HEADER */
+
+header{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    text-align:center;
+    padding:25px;
+    color:white;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    margin-bottom:25px;
+}
+
+header h1{
+    font-size:42px;
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+header p{
+    margin-top:8px;
+    font-size:16px;
+}
+
+/* CONTAINER */
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+/* CARD */
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    margin-bottom:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+/* PROFILE */
+
+.profile{
+    text-align:center;
+}
+
+.profile img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    border:5px solid #00b14f;
+    object-fit:cover;
+    box-shadow:0 0 20px rgba(0,177,79,0.4);
+}
+
+.profile h2{
+    color:#1e3c72;
+    margin-top:15px;
+}
+
+.profile p{
+    color:#666;
+}
+
+/* STATUS */
+
+.status{
+    background:linear-gradient(
+        45deg,
+        #00b14f,
+        #00d26a
+    );
+    color:white;
+    text-align:center;
+    padding:15px;
+    border-radius:15px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* SALDO */
+
+.saldo{
+    text-align:center;
+    font-size:38px;
+    color:#00b14f;
+    font-weight:700;
+}
+
+/* JUDUL */
+
+.card h2,
+.card h3{
+    color:#1e3c72;
+    margin-bottom:15px;
+}
+
+/* INPUT */
+
+input{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border:none;
+    border-radius:12px;
+    background:#f5f7fa;
+    font-size:15px;
+    transition:0.3s;
+}
+
+input:focus{
+    outline:none;
+    box-shadow:0 0 10px rgba(0,177,79,0.5);
+}
+
+/* BUTTON */
+
+button{
+    border:none;
+    padding:12px 18px;
+    border-radius:12px;
+    color:white;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:600;
+    margin:5px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* BUTTON KHUSUS */
+
+.btn-terima{
+    background:linear-gradient(
+        45deg,
+        #00b14f,
+        #00d26a
+    );
+}
+
+.btn-tolak{
+    background:linear-gradient(
+        45deg,
+        #ff416c,
+        #ff4b2b
+    );
+}
+
+.btn-tambah{
+    background:linear-gradient(
+        45deg,
+        #1e3c72,
+        #2a5298
+    );
+}
+
+.btn-hapus{
+    background:#dc3545;
+}
+
+.btn-semua{
+    background:#ff9800;
+}
+
+/* TABEL */
+
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+thead{
+    background:linear-gradient(
+        45deg,
+        #00b14f,
+        #00d26a
+    );
+    color:white;
+}
+
+th{
+    padding:15px;
+}
+
+td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+}
+
+tbody tr:nth-child(even){
+    background:#f8f9fa;
+}
+
+tbody tr:hover{
+    background:#e8fff2;
+}
+
+/* NOTIFIKASI */
+
+.sukses{
+    color:#00b14f;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.gagal{
+    color:#e53935;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+/* FOOTER */
+
+footer{
+    margin-top:30px;
+    text-align:center;
+    color:white;
+    font-size:15px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    body{
+        padding:15px;
+    }
+
+    header h1{
+        font-size:28px;
+    }
+
+    .saldo{
+        font-size:28px;
+    }
+
+    .profile img{
+        width:120px;
+        height:120px;
+    }
+
+    button{
+        width:100%;
+        margin-top:10px;
+    }
+
+    table{
+        display:block;
+        overflow-x:auto;
+        white-space:nowrap;
+    }
+}

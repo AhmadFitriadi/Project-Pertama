@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Driver Grab</title>
+<link rel="stylesheet" href="style.css">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins, Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#00b14f,#1e3c72);
+    min-height:100vh;
+    padding:20px;
+}
+
+header{
+    background:white;
+    text-align:center;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+header h1{
+    color:#00b14f;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.profile{
+    text-align:center;
+}
+
+.profile img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    border:4px solid #00b14f;
+}
+
+.status{
+    background:#00b14f;
+    color:white;
+    text-align:center;
+    padding:10px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.saldo{
+    text-align:center;
+    color:#00b14f;
+    font-size:32px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:10px;
+}
+
+button{
+    border:none;
+    padding:10px 16px;
+    border-radius:10px;
+    cursor:pointer;
+    color:white;
+    margin:5px;
+}
+
+.btn-terima{background:#00b14f;}
+.btn-tolak{background:#e53935;}
+.btn-tambah{background:#1e3c72;}
+.btn-hapus{background:#dc3545;}
+.btn-semua{background:#ff9800;}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th{
+    background:#00b14f;
+    color:white;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+.sukses{
+    color:green;
+    font-weight:bold;
+}
+
+.gagal{
+    color:red;
+    font-weight:bold;
+}
+
+footer{
+    text-align:center;
+    color:white;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>DRIVER GRAB</h1>
+    <p>Sistem Dashboard Driver Online</p>
+</header>
+
+<div class="container">
+
+    <div class="card profile">
+        <img src="driver.png" alt="Driver">
+        <h2>Ahmad Fitriadi</h2>
+        <p>ID Driver : GRB256250084</p>
+    </div>
+
+    <div class="card">
+        <h3>Status Driver</h3>
+        <div class="status">ONLINE</div>
+    </div>
+
+    <div class="card">
+        <h3>Saldo Driver</h3>
+        <div class="saldo">Rp 1.250.000</div>
+    </div>
+
+    <div class="card">
+        <h3>Pesanan Masuk</h3>
+
+        <p><b>Penumpang:</b> Budi Santoso</p>
+        <p><b>Jemput:</b> UIN Datokarama Palu</p>
+        <p><b>Tujuan:</b> Mall Tatura Palu</p>
+        <p><b>Tarif:</b> Rp25.000</p>
+
+        <div id="hasil"></div>
+
+        <button class="btn-terima" onclick="terimaOrder()">
+            Terima Pesanan
+        </button>
+
+        <button class="btn-tolak" onclick="tolakOrder()">
+            Tolak Pesanan
+        </button>
+    </div>
+
+    <div class="card">
+
+        <h2>Input Data Order</h2>
+
+        <input type="text" id="penumpang" placeholder="Nama Penumpang">
+
+        <input type="text" id="tujuan" placeholder="Tujuan">
+
+        <input type="number" id="tarif" placeholder="Tarif">
+
+        <button class="btn-tambah" onclick="tambahData()">
+            Tambah Data
+        </button>
+
+        <button class="btn-semua" onclick="hapusSemuaData()">
+            Hapus Semua Data
+        </button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Penumpang</th>
+                    <th>Tujuan</th>
+                    <th>Tarif</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody id="dataOrder"></tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Dashboard Driver Grab
+</footer>
+
+<script>
+
+function terimaOrder(){
+    document.getElementById("hasil").innerHTML =
+    "<p class='sukses'>✓ Pesanan berhasil diterima</p>";
+}
+
+function tolakOrder(){
+    document.getElementById("hasil").innerHTML =
+    "<p class='gagal'>✗ Pesanan ditolak</p>";
+}
+
+let dataOrder =
+JSON.parse(localStorage.getItem("dataOrder")) || [];
+
+window.onload = function(){
+    tampilkanData();
+}
+
+function tambahData(){
+
+    let penumpang =
+    document.getElementById("penumpang").value;
+
+    let tujuan =
+    document.getElementById("tujuan").value;
+
+    let tarif =
+    document.getElementById("tarif").value;
+
+    if(
+        penumpang === "" ||
+        tujuan === "" ||
+        tarif === ""
+    ){
+        alert("Semua data harus diisi!");
+        return;
+    }
+
+    dataOrder.push({
+        penumpang,
+        tujuan,
+        tarif
+    });
+
+    localStorage.setItem(
+        "dataOrder",
+        JSON.stringify(dataOrder)
+    );
+
+    tampilkanData();
+
+    document.getElementById("penumpang").value="";
+    document.getElementById("tujuan").value="";
+    document.getElementById("tarif").value="";
+}
+
+function tampilkanData(){
+
+    let tabel =
+    document.getElementById("dataOrder");
+
+    tabel.innerHTML = "";
+
+    dataOrder.forEach((item,index)=>{
+
+        tabel.innerHTML += `
+        <tr>
+            <td>${index+1}</td>
+            <td>${item.penumpang}</td>
+            <td>${item.tujuan}</td>
+            <td>Rp ${parseInt(item.tarif).toLocaleString('id-ID')}</td>
+            <td>
+                <button
+                class="btn-hapus"
+                onclick="hapusData(${index})">
+                Hapus
+                </button>
+            </td>
+        </tr>
+        `;
+    });
+}
+
+function hapusData(index){
+
+    if(confirm("Yakin hapus data?")){
+
+        dataOrder.splice(index,1);
+
+        localStorage.setItem(
+            "dataOrder",
+            JSON.stringify(dataOrder)
+        );
+
+        tampilkanData();
+    }
+}
+
+function hapusSemuaData(){
+
+    if(confirm("Hapus semua data?")){
+
+        localStorage.removeItem("dataOrder");
+
+        dataOrder = [];
+
+        tampilkanData();
+    }
+}
+
+</script>
+
+</body>
+</html>
